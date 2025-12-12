@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idp-ocr"
+version = "0.3.0"
+description = "Intelligent Document Processing with pluggable OCR and LLM providers"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["ocr", "llm", "document-processing", "invoice", "extraction"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Text Processing",
+]
+
+dependencies = [
+    "numpy>=1.20.0",
+    "opencv-python-headless>=4.5.0",
+    "pandas>=1.3.0",
+    "paddlepaddle==3.2.2",
+    "paddleocr[all]==3.3.2",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+anthropic = ["anthropic>=0.18.0"]
+bedrock = ["boto3>=1.26.0"]
+moondream = ["transformers>=4.30.0", "torch>=2.0.0", "pillow", "einops", "accelerate"]
+smolvlm = ["transformers>=4.30.0", "torch>=2.0.0", "pillow", "accelerate"]
+all = [
+    "openai>=1.0.0",
+    "anthropic>=0.18.0",
+    "boto3>=1.26.0",
+    "transformers>=4.30.0",
+    "torch>=2.0.0",
+    "pillow",
+    "einops",
+    "accelerate",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/idp-ocr"
+Documentation = "https://github.com/your-org/idp-ocr#readme"
+Repository = "https://github.com/your-org/idp-ocr"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yaml", "*.yml"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
