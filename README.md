@@ -24,6 +24,8 @@ pip install -e ".[bedrock]"     # AWS Bedrock
 pip install -e ".[all]"         # All providers
 ```
 
+> **Warning**: PaddleOCR 3.3.2 requires `langchain<1.0.0`. If you have langchain>=1.0.0 installed, it will be downgraded automatically.
+
 ## Quick Start
 
 ```python
